@@ -1,0 +1,54 @@
+// ─── Palette ───────────────────────────────────────────────────────────────
+$color-bg:          #f8f6f2;
+$color-surface:     #ffffff;
+$color-ink:         #1a1a1a;
+$color-ink-muted:   #6b6b6b;
+$color-ink-subtle:  #a8a8a8;
+$color-accent:      #c0714f;    // terracotta — our signature
+$color-accent-dark: #a05a3a;
+$color-success:     #3a7d5a;
+$color-warning:     #c48a1e;
+$color-error:       #c0392b;
+$color-border:      #e2ddd8;
+$color-sold-out:    #c0392b;
+$color-low-stock:   #c48a1e;
+
+// ─── Typography ────────────────────────────────────────────────────────────
+$font-display: 'Playfair Display', Georgia, serif;
+$font-body:    'Inter', system-ui, sans-serif;
+
+$size-xs:   0.75rem;   // 12px
+$size-sm:   0.875rem;  // 14px
+$size-base: 1rem;      // 16px
+$size-md:   1.125rem;  // 18px
+$size-lg:   1.375rem;  // 22px
+$size-xl:   1.75rem;   // 28px
+$size-2xl:  2.25rem;   // 36px
+$size-3xl:  3rem;      // 48px
+
+// ─── Spacing ───────────────────────────────────────────────────────────────
+$space-1: 0.25rem;
+$space-2: 0.5rem;
+$space-3: 0.75rem;
+$space-4: 1rem;
+$space-5: 1.25rem;
+$space-6: 1.5rem;
+$space-8: 2rem;
+$space-10: 2.5rem;
+$space-12: 3rem;
+$space-16: 4rem;
+
+// ─── Shape ─────────────────────────────────────────────────────────────────
+$radius-sm:   4px;
+$radius-md:   8px;
+$radius-lg:   16px;
+$radius-full: 999px;
+
+// ─── Motion ────────────────────────────────────────────────────────────────
+$ease-out:   cubic-bezier(0.16, 1, 0.3, 1);
+$transition: 200ms $ease-out;
+
+// ─── Layout ────────────────────────────────────────────────────────────────
+$navbar-height: 64px;
+$max-width:     1280px;
+$breakpoint-md: 767px;

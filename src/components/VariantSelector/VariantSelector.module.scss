@@ -1,0 +1,139 @@
+@use '../../styles/variables' as *;
+
+.selector {
+  display: flex;
+  flex-direction: column;
+  gap: $space-5;
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+}
+
+.label {
+  font-size: $size-sm;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: $color-ink-muted;
+}
+
+.selectedValue {
+  font-weight: 600;
+  color: $color-ink;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+// ── Colour Swatches ───────────────────────────────────────────
+.swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-2;
+}
+
+.swatch {
+  width: 28px;
+  height: 28px;
+  border-radius: $radius-full;
+  background: var(--swatch-color, #ccc);
+  border: 2px solid transparent;
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  transition: outline-color $transition, transform $transition;
+
+  &:hover { transform: scale(1.15); }
+
+  &.swatchActive {
+    outline-color: $color-accent;
+  }
+}
+
+// ── Size Buttons ──────────────────────────────────────────────
+.sizes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-2;
+}
+
+.sizeBtn {
+  position: relative;
+  min-width: 52px;
+  height: 40px;
+  padding: 0 $space-3;
+  border: 1.5px solid $color-border;
+  border-radius: $radius-sm;
+  font-size: $size-sm;
+  font-weight: 500;
+  color: $color-ink;
+  transition: border-color $transition, background $transition, color $transition;
+
+  &:hover:not(:disabled):not(.sizeBtnActive) {
+    border-color: $color-ink;
+  }
+
+  &.sizeBtnActive {
+    border-color: $color-ink;
+    background: $color-ink;
+    color: #fff;
+  }
+
+  // Stock status variants
+  &.low-stock {
+    border-color: $color-warning;
+    color: $color-warning;
+  }
+
+  &.sold-out {
+    color: $color-ink-subtle;
+    background: repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 4px,
+      $color-border 4px,
+      $color-border 5px
+    );
+  }
+}
+
+.strikethrough {
+  position: absolute;
+  inset: 50% 0 auto;
+  height: 1px;
+  background: $color-ink-subtle;
+  transform: rotate(-25deg);
+  pointer-events: none;
+}
+
+// ── Legend ────────────────────────────────────────────────────
+.legend {
+  display: flex;
+  gap: $space-4;
+  margin-top: $space-1;
+}
+
+.legendItem {
+  font-size: $size-xs;
+  display: flex;
+  align-items: center;
+  gap: $space-1;
+
+  &::before {
+    content: '';
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    border: 1.5px solid currentColor;
+  }
+
+  &.low-stock {
+    color: $color-warning;
+  }
+
+  &.sold-out {
+    color: $color-ink-subtle;
+  }
+}

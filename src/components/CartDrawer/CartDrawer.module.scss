@@ -1,0 +1,256 @@
+@use '../../styles/variables' as *;
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 200;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 300ms $ease-out;
+
+  &.overlayVisible {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+.drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(420px, 100vw);
+  background: $color-surface;
+  z-index: 201;
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  transition: transform 350ms $ease-out;
+  outline: none;
+  box-shadow: -8px 0 40px rgba(0, 0, 0, 0.12);
+
+  &.drawerOpen {
+    transform: translateX(0);
+  }
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+  padding: $space-5 $space-6;
+  border-bottom: 1px solid $color-border;
+  flex-shrink: 0;
+}
+
+.title {
+  font-family: $font-display;
+  font-size: $size-lg;
+  font-weight: 600;
+  flex: 1;
+}
+
+.count {
+  font-size: $size-sm;
+  color: $color-ink-muted;
+}
+
+.closeBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: $radius-full;
+  color: $color-ink-muted;
+  transition: background $transition, color $transition;
+
+  &:hover {
+    background: $color-bg;
+    color: $color-ink;
+  }
+}
+
+.body {
+  flex: 1;
+  overflow-y: auto;
+  padding: $space-4 $space-6;
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+  gap: $space-4;
+  color: $color-ink-muted;
+
+  p { font-size: $size-md; }
+}
+
+.continueShopping {
+  font-size: $size-sm;
+  font-weight: 500;
+  color: $color-accent;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+
+  &:hover { color: $color-accent-dark; }
+}
+
+.itemList {
+  display: flex;
+  flex-direction: column;
+  gap: $space-5;
+}
+
+.item {
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  gap: $space-4;
+  padding-bottom: $space-5;
+  border-bottom: 1px solid $color-border;
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.itemImg {
+  width: 72px;
+  height: 88px;
+  object-fit: contain;
+  border-radius: $radius-sm;
+  background: $color-bg;
+  padding: $space-2;
+}
+
+.itemInfo {
+  display: flex;
+  flex-direction: column;
+  gap: $space-1;
+}
+
+.itemName {
+  font-size: $size-sm;
+  font-weight: 500;
+  line-height: 1.4;
+  // Two-line clamp
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.itemVariant {
+  font-size: $size-xs;
+  color: $color-ink-muted;
+  text-transform: capitalize;
+}
+
+.itemPrice {
+  font-size: $size-sm;
+  font-weight: 600;
+  color: $color-accent;
+}
+
+.itemActions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+}
+
+.qtyControls {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  border: 1px solid $color-border;
+  border-radius: $radius-sm;
+  overflow: hidden;
+
+  button {
+    width: 28px;
+    height: 28px;
+    font-size: $size-base;
+    color: $color-ink;
+    transition: background $transition;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    &:hover { background: $color-bg; }
+  }
+
+  span {
+    width: 32px;
+    text-align: center;
+    font-size: $size-sm;
+    font-weight: 500;
+    border-left: 1px solid $color-border;
+    border-right: 1px solid $color-border;
+    line-height: 28px;
+  }
+}
+
+.removeBtn {
+  font-size: $size-xs;
+  color: $color-ink-subtle;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+
+  &:hover { color: $color-error; }
+}
+
+.footer {
+  padding: $space-5 $space-6;
+  border-top: 1px solid $color-border;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+}
+
+.summaryRow {
+  display: flex;
+  justify-content: space-between;
+  font-size: $size-sm;
+  color: $color-ink-muted;
+
+  &.total {
+    font-size: $size-base;
+    font-weight: 700;
+    color: $color-ink;
+    padding-top: $space-3;
+    border-top: 1px solid $color-border;
+  }
+}
+
+.free {
+  color: $color-success;
+  font-weight: 500;
+}
+
+.freeShippingNote {
+  font-size: $size-xs;
+  color: $color-warning;
+  text-align: center;
+}
+
+.checkoutBtn {
+  width: 100%;
+  padding: $space-4;
+  background: $color-ink;
+  color: #fff;
+  font-size: $size-sm;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border-radius: $radius-md;
+  margin-top: $space-2;
+  transition: background $transition;
+
+  &:hover { background: $color-accent; }
+}

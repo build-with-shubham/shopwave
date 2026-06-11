@@ -1,0 +1,263 @@
+@use '../styles/variables' as *;
+
+.breadcrumb {
+  padding: $space-5 0 $space-6;
+  font-size: $size-sm;
+  color: $color-ink-muted;
+
+  a {
+    &:hover { color: $color-accent; }
+    transition: color $transition;
+  }
+}
+
+.breadcrumbCurrent {
+  color: $color-ink;
+  // clamp long titles
+  display: inline-block;
+  max-width: 300px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: bottom;
+}
+
+.backLink {
+  color: $color-accent;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-size: $size-sm;
+}
+
+// ── Two-column layout ─────────────────────────────────────────
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $space-12;
+  padding-bottom: $space-16;
+  align-items: start;
+
+  @media (max-width: $breakpoint-md) {
+    grid-template-columns: 1fr;
+    gap: $space-6;
+  }
+}
+
+// ── Image column ──────────────────────────────────────────────
+.imageCol {
+  position: sticky;
+  top: calc($navbar-height + $space-6);
+
+  @media (max-width: $breakpoint-md) {
+    position: static;
+  }
+}
+
+.mainImageWrap {
+  position: relative;
+  aspect-ratio: 1;
+  background: $color-surface;
+  border-radius: $radius-lg;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: $space-8;
+}
+
+.mainImage {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  transition: opacity 200ms;
+}
+
+.saleBadge {
+  position: absolute;
+  top: $space-4;
+  left: $space-4;
+  background: $color-accent;
+  color: #fff;
+  font-size: $size-xs;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: $space-1 $space-3;
+  border-radius: $radius-full;
+}
+
+// Thumbnails — horizontal scroll on mobile
+.thumbnails {
+  display: flex;
+  gap: $space-3;
+  margin-top: $space-4;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: $space-1;
+
+  &::-webkit-scrollbar { display: none; }
+}
+
+.thumb {
+  flex-shrink: 0;
+  width: 72px;
+  height: 72px;
+  border-radius: $radius-md;
+  border: 2px solid $color-border;
+  overflow: hidden;
+  background: $color-surface;
+  padding: $space-2;
+  transition: border-color $transition;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  &.thumbActive {
+    border-color: $color-accent;
+  }
+
+  &:hover:not(.thumbActive) {
+    border-color: $color-ink-muted;
+  }
+}
+
+// ── Info column ───────────────────────────────────────────────
+.infoCol {
+  display: flex;
+  flex-direction: column;
+  gap: $space-5;
+}
+
+.brand {
+  font-size: $size-xs;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: $color-accent;
+}
+
+.title {
+  font-family: $font-display;
+  font-size: $size-2xl;
+  font-weight: 600;
+  line-height: 1.2;
+  color: $color-ink;
+  letter-spacing: -0.02em;
+
+  @media (max-width: $breakpoint-md) {
+    font-size: $size-xl;
+  }
+}
+
+.priceRow {
+  display: flex;
+  align-items: baseline;
+  gap: $space-3;
+  flex-wrap: wrap;
+}
+
+.price {
+  font-size: $size-xl;
+  font-weight: 700;
+  color: $color-ink;
+}
+
+.salePrice {
+  font-size: $size-xl;
+  font-weight: 700;
+  color: $color-accent;
+}
+
+.originalPrice {
+  font-size: $size-md;
+  color: $color-ink-subtle;
+  text-decoration: line-through;
+}
+
+.saleTag {
+  font-size: $size-xs;
+  font-weight: 600;
+  background: rgba($color-accent, 0.12);
+  color: $color-accent;
+  padding: $space-1 $space-3;
+  border-radius: $radius-full;
+}
+
+.ratingRow {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+}
+
+.stars { font-size: 16px; }
+
+.ratingText {
+  font-size: $size-sm;
+  color: $color-ink-muted;
+}
+
+.divider {
+  border: none;
+  border-top: 1px solid $color-border;
+}
+
+// ── Cart row ──────────────────────────────────────────────────
+.cartRow {
+  display: flex;
+  gap: $space-4;
+  align-items: stretch;
+  flex-wrap: wrap;
+}
+
+.addBtn {
+  flex: 1;
+  min-width: 180px;
+  padding: 0 $space-6;
+  height: 52px;
+  background: $color-ink;
+  color: #fff;
+  font-size: $size-base;
+  font-weight: 600;
+  border-radius: $radius-md;
+  letter-spacing: 0.02em;
+  transition: background $transition;
+
+  &:hover:not(:disabled) { background: $color-accent; }
+
+  &.addBtnSoldOut {
+    background: $color-border;
+    color: $color-ink-muted;
+  }
+
+  &.adding { background: $color-ink-muted; }
+  &.success { background: $color-success; }
+}
+
+.addError {
+  font-size: $size-sm;
+  color: $color-error;
+}
+
+// ── Description ───────────────────────────────────────────────
+.description {
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+
+  p {
+    font-size: $size-sm;
+    color: $color-ink-muted;
+    line-height: 1.75;
+  }
+}
+
+.descHeading {
+  font-size: $size-sm;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: $color-ink;
+}

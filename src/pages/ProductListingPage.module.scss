@@ -1,0 +1,92 @@
+@use '../styles/variables' as *;
+
+.pageHeader {
+  padding: $space-12 0 $space-8;
+  text-align: center;
+}
+
+.headline {
+  font-family: $font-display;
+  font-size: $size-3xl;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: $color-ink;
+
+  span {
+    color: $color-accent;
+  }
+
+  @media (max-width: $breakpoint-md) {
+    font-size: $size-2xl;
+  }
+}
+
+.sub {
+  margin-top: $space-3;
+  color: $color-ink-muted;
+  font-size: $size-base;
+}
+
+// ── Filter bar ────────────────────────────────────────────────
+.filterBar {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  margin-bottom: $space-5;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: $space-2;
+
+  &::-webkit-scrollbar { display: none; }
+}
+
+.filterBtn {
+  flex-shrink: 0;
+  padding: $space-2 $space-4;
+  border-radius: $radius-full;
+  border: 1.5px solid $color-border;
+  font-size: $size-sm;
+  font-weight: 500;
+  color: $color-ink-muted;
+  white-space: nowrap;
+  transition: border-color $transition, background $transition, color $transition;
+
+  &:hover:not(.filterBtnActive) {
+    border-color: $color-ink;
+    color: $color-ink;
+  }
+
+  &.filterBtnActive {
+    background: $color-ink;
+    border-color: $color-ink;
+    color: #fff;
+  }
+}
+
+.resultCount {
+  font-size: $size-sm;
+  color: $color-ink-muted;
+  margin-bottom: $space-6;
+}
+
+// ── Product Grid ──────────────────────────────────────────────
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: $space-6;
+  padding-bottom: $space-16;
+
+  @media (max-width: 1100px) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  @media (max-width: $breakpoint-md) {
+    grid-template-columns: repeat(2, 1fr);
+    gap: $space-4;
+  }
+
+  @media (max-width: 420px) {
+    grid-template-columns: 1fr;
+  }
+}
